@@ -24,7 +24,7 @@ jobs:
       run: |
         pip install requests
         python 4-download_nuclei.py
-        unzip nuclei.zip nuclei
+        unzip -o nuclei.zip nuclei
         chmod +x nuclei
         rm -rf nuclei.zip
 
