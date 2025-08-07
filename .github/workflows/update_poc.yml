@@ -29,7 +29,12 @@ jobs:
             python 1-clone_repos.py
             python 2-delete_duplicated.py
             python 3-move_file.py
-            python 4-download_nuclei.py
-            python 5-check_poc.py
-            python 6-get_count.py
-            python 7-get_pocname.py
+
+        - name: Commit and Push changes
+          run: |
+            echo $(date +'%Y%m%d') > date.txt
+            git config --local user.email "action@github.com"
+            git config --local user.name "GitHub Action"
+            git add .
+            git commit -am "$(date +'%Y%m%d')"
+            git push -v --progress
