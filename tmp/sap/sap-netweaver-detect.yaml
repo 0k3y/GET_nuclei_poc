@@ -3,9 +3,11 @@ id: sap-netweaver-detect
 info:
   name: SAP NetWeaver ICM Detection
   author: randomstr1ng
-  description: Detection of SAP NetWeaver ABAP Webserver (ICM/ICF)
   severity: info
+  description: Detection of SAP NetWeaver ABAP Webserver (ICM/ICF)
   tags: sap,webserver
+  metadata:
+  mongoid: 0000
 
 requests:
   - method: GET

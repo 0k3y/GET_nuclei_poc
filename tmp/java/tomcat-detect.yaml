@@ -8,13 +8,13 @@ info:
   metadata:
     shodan-query: title:"Apache Tomcat"
   tags: tech,tomcat,apache
+  mongoid: 0000
 
 requests:
   - method: GET
     path:
       - "{{BaseURL}}"
       - "{{BaseURL}}/{{randstr}}"
-      - "{{BaseURL}}/docs/introduction.html"
 
     stop-at-first-match: true
     matchers-condition: or
