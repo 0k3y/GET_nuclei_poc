@@ -1,17 +1,21 @@
 id: minio-browser
-
 info:
-  name: MinIO Browser
-  author: pikpikcu
+  name: minio-browser
+  author: cn-kali-team
+  tags: detect,tech,minio-browser
   severity: info
-  verified: true
-  description: |
-    shodan-query: title:"MinIO Browser"
-
-rules:
-  r0:
-    request:
-      method: GET
-      path: /minio/login
-    expression: response.status == 200 && response.body.ibcontains(b'<title>minio browser</title>')
-expression: r0()
+  metadata:
+    product: minio-browser
+    vendor: 00_unknown
+    verified: false
+http:
+- method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers:
+  - type: word
+    words:
+    - <title>minio browser</title>
+    - <title>minio console</title>
+    - href="/minio/loader.css"
+    case-insensitive: true
