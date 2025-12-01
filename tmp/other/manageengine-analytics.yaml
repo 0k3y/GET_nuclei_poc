@@ -1,23 +1,20 @@
-id: zoho-manageengine-analyticsplus
+id: manageengine-analytics
 
 info:
-  name: ZOHO-ManageEngine-Analytics Plus
+  name: ZOHO ManageEngine Analytics Plus Panel - Detect
   author: dhiyaneshDK
   severity: info
-  reference: https://fofa.so/result?qbase64=YXBwPSJaT0hPLea1gemHj%2BeuoeeQhiI%3D
-  tags: panel,zoho
+  verified: true
+  description: |-
+    ZOHO ManageEngine analytics plus panel was detected.
+    fofa: app="ZOHO-流量管理"
+  tags: panel,zoho,manageengine
+  created: 2023/06/17
 
-requests:
-  - method: GET
-    path:
-      - '{{BaseURL}}/iam/login'
-
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - '<title>ManageEngine Analytics Plus</title>'
-
-      - type: status
-        status:
-          - 200
+rules:
+  r0:
+    request:
+      method: GET
+      path: /iam/login
+    expression: response.status == 200  && response.body.ibcontains(b'<title>ManageEngine Analytics Plus</title>')
+expression: r0()

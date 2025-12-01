@@ -1,35 +1,36 @@
 id: xxljob-panel
 
 info:
-  name: XXLJOB Admin Login Panel
+  name: XXLJOB Admin Login Panel - Detect
   author: pdteam,daffainfo,ritikchaddha
   severity: info
-  metadata:
-    verified: true
-    shodan-query: http.favicon.hash:1691956220
+  verified: true
+  description: |-
+    XXLJOB admin login panel was detected.
+    shodan: http.favicon.hash:1691956220
+    fofa: icon_hash="1691956220"
   tags: panel,xxljob,login
+  created: 2023/07/06
 
-requests:
-  - method: GET
-    path:
-      - "{{BaseURL}}/xxl-job-admin/toLogin"
-      - "{{BaseURL}}/toLogin"
-
-    stop-at-first-match: true
-    matchers-condition: and
-    matchers:
-      - type: word
-        part: body
-        words:
-          - "<a><b>XXL</b>JOB</a>"
-
-      - type: status
-        status:
-          - 200
-
+rules:
+  r0:
+    request:
+      method: GET
+      path: /xxl-job-admin/toLogin
+    expression: response.status == 200 && response.body.bcontains(b'<a><b>XXL</b>JOB</a>')
     extractors:
       - type: regex
-        part: body
-        group: 1
-        regex:
-          - '"admin_version":"(.*?)"'
+        extractor:
+          ext1: '"\"admin_version\":\"(?P<admin_version>.*?)\"".bsubmatch(response.raw)'
+          admin_version: ext1["admin_version"]
+  r1:
+    request:
+      method: GET
+      path: /toLogin
+    expression: response.status == 200 && response.body.bcontains(b'<a><b>XXL</b>JOB</a>')
+    extractors:
+      - type: regex
+        extractor:
+          ext1: '"\"admin_version\":\"(?P<admin_version>.*?)\"".bsubmatch(response.raw)'
+          admin_version: ext1["admin_version"]
+expression: r0() || r1()
