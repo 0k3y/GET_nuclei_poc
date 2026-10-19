@@ -6,12 +6,16 @@ info:
   severity: info
   description: |
     Checks for the presence of Apache StreamPipes by looking in the body or matching the favicon hash.
+  classification:
+    cpe: cpe:2.3:a:apache:streampipes:*:*:*:*:*:*:*:*
   metadata:
-    max-request: 3
     verified: true
+    max-request: 3
+    vendor: apache
+    product: streampipes
     shodan-query: title:"apache streampipes"
     fofa-query: title="apache streampipes"
-  tags: tech,apache,streampipes,detect
+  tags: tech,apache,streampipes,detect,discovery
 
 http:
   - method: GET
@@ -23,7 +27,6 @@ http:
     host-redirects: true
     max-redirects: 2
     stop-at-first-match: true
-
     matchers:
       - type: dsl
         dsl:
@@ -37,3 +40,4 @@ http:
         group: 1
         json:
           - '.info.version'
+
