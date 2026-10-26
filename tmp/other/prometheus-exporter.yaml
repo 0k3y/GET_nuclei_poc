@@ -1,32 +1,28 @@
+http:
+- extractors:
+  - group: 1
+    part: body
+    regex:
+    - <title>(.*?)</title>
+    type: regex
+  matchers:
+  - condition: and
+    type: word
+    words:
+    - Exporter
+    - <a href="/metrics">Metrics</a>
+  matchers-condition: and
+  method: GET
+  path:
+  - '{{BaseURL}}'
 id: prometheus-exporter
-
 info:
-  name: Prometheus exporter detect
   author: jarijaas
-  severity: info
   description: Prometheus exporter detector
-  reference:
-    - https://github.com/prometheus/prometheus/wiki/Default-port-allocations
-  tags: prometheus
   metadata:
     max-request: 1
-
-http:
-  - method: GET
-    path:
-      - "{{BaseURL}}"
-
-    matchers-condition: and
-    matchers:
-      - type: word
-        words:
-          - 'Exporter'
-          - '<a href="/metrics">Metrics</a>'
-        condition: and
-
-    extractors:
-      - type: regex
-        part: body
-        group: 1
-        regex:
-          - "<title>(.*?)</title>"
+  name: Prometheus exporter detect
+  reference:
+  - https://github.com/prometheus/prometheus/wiki/Default-port-allocations
+  severity: info
+  tags: prometheus,misconfig
