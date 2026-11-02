@@ -1,89 +1,41 @@
-expression: r0() || r1() || r2() || r3() || r4() || r5() || r6() || r7() || r8() ||
-  r9()
-id: phpmyadmin-server-import
+id: pma-server-import
+
 info:
+  name: PhpMyAdmin Server Import Page - Detect
   author: Cristi vlad (@cristivlad25)
-  description: Finds Unauthenticated PhpMyAdmin Server Import Pages.
-  name: PhpMyAdmin Server Import
-  severity: high
-rules:
-  r0:
-    expression: 'response.status == 200 && response.body.bcontains(b''File to import'')
-      && response.body.bcontains(b''Location of the text file'')
+  severity: critical
+  description: Multiple phpMyAdmin server import pages were detected.
+  classification:
+    cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
+    cvss-score: 7.5
+    cwe-id: CWE-200
+  tags: phpmyadmin,misconfig
+  metadata:
+    max-request: 10
 
-      '
-    request:
-      method: GET
-      path: /pma/server_import.php
-  r1:
-    expression: 'response.status == 200 && response.body.bcontains(b''File to import'')
-      && response.body.bcontains(b''Location of the text file'')
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/pma/server_import.php"
+      - "{{BaseURL}}/phpmyadmin/server_import.php"
+      - "{{BaseURL}}/phpMyAdmin 2/server_import.php"
+      - "{{BaseURL}}/db/server_import.php"
+      - "{{BaseURL}}/server_import.php"
+      - "{{BaseURL}}/PMA/server_import.php"
+      - "{{BaseURL}}/admin/server_import.php"
+      - "{{BaseURL}}/admin/pma/server_import.php"
+      - "{{BaseURL}}/phpMyAdmin/server_import.php"
+      - "{{BaseURL}}/admin/phpMyAdmin/server_import.php"
 
-      '
-    request:
-      method: GET
-      path: /phpmyadmin/server_import.php
-  r2:
-    expression: 'response.status == 200 && response.body.bcontains(b''File to import'')
-      && response.body.bcontains(b''Location of the text file'')
+    stop-at-first-match: true
+    matchers-condition: and
+    matchers:
+      - type: word
+        condition: and
+        words:
+          - "File to import"
+          - "Location of the text file"
 
-      '
-    request:
-      method: GET
-      path: /phpMyAdmin 2/server_import.php
-  r3:
-    expression: 'response.status == 200 && response.body.bcontains(b''File to import'')
-      && response.body.bcontains(b''Location of the text file'')
-
-      '
-    request:
-      method: GET
-      path: /db/server_import.php
-  r4:
-    expression: 'response.status == 200 && response.body.bcontains(b''File to import'')
-      && response.body.bcontains(b''Location of the text file'')
-
-      '
-    request:
-      method: GET
-      path: /server_import.php
-  r5:
-    expression: 'response.status == 200 && response.body.bcontains(b''File to import'')
-      && response.body.bcontains(b''Location of the text file'')
-
-      '
-    request:
-      method: GET
-      path: /PMA/server_import.php
-  r6:
-    expression: 'response.status == 200 && response.body.bcontains(b''File to import'')
-      && response.body.bcontains(b''Location of the text file'')
-
-      '
-    request:
-      method: GET
-      path: /admin/server_import.php
-  r7:
-    expression: 'response.status == 200 && response.body.bcontains(b''File to import'')
-      && response.body.bcontains(b''Location of the text file'')
-
-      '
-    request:
-      method: GET
-      path: /admin/pma/server_import.php
-  r8:
-    expression: 'response.status == 200 && response.body.bcontains(b''File to import'')
-      && response.body.bcontains(b''Location of the text file'')
-
-      '
-    request:
-      method: GET
-      path: /phpMyAdmin/server_import.php
-  r9:
-    expression: 'response.status == 200 && response.body.bcontains(b''File to import'')
-      && response.body.bcontains(b''Location of the text file'')
-
-      '
-    request:
-      method: GET
-      path: /admin/phpMyAdmin/server_import.php
+      - type: status
+        status:
+          - 200
