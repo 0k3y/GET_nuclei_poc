@@ -1,34 +1,35 @@
-http:
-- matchers:
-  - part: body
-    type: word
-    words:
-    - Magnolia is a registered trademark
-  - part: header
-    type: word
-    words:
-    - text/html
-  matchers-condition: and
-  method: GET
-  path:
-  - '{{BaseURL}}'
-  - '{{BaseURL}}/.magnolia/admincentral'
-  stop-at-first-match: true
 id: magnolia-panel
-info:
-  author: pussycat0x
-  classification:
-    cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N
-    cwe-id: CWE-200
-  description: 'Magnolia CMS login panel was detected.
 
-    '
-  metadata:
-    max-request: 2
-    shodan-query: html:"Magnolia is a registered trademark"
-    verified: true
-  name: Magnolia CMS Login Panel - Detect
-  reference:
-  - https://www.magnolia-cms.com/
+info:
+  name: Magnolia Panel - Detect
+  author: rix4uni
   severity: info
-  tags: magnolia,panel,login
+  description: Mangnolia CMS default credentials were discovered.
+  reference:
+    - https://www.magnolia-cms.com
+  metadata:
+    shodan-query:
+      - http.favicon.hash:1545970007
+    fofa-query:
+      - body="<title>Magnolia 6</title>"
+      - body="<title>Magnolia 5</title>"
+  tags: magnolia,default-login
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+      - "{{BaseURL}}/.magnolia/admincentral"
+
+    stop-at-first-match: true
+    matchers-condition: and
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "<title>Magnolia 6</title>"
+          - "<title>Magnolia 5</title>"
+
+      - type: status
+        status:
+          - 401
