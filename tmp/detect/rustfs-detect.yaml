@@ -11,11 +11,10 @@ info:
   classification:
     cpe: cpe:2.3:a:rustfs:rustfs:*:*:*:*:*:rust:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "(?i)RustFS"})
     vendor: rustfs
     product: rustfs
     shodan-query: title:"RustFS"
-  tags: tech,rustfs,rustfs,detect
+  tags: tech,rustfs,detect
 
 http:
   - method: GET
@@ -34,4 +33,4 @@ http:
       - type: status
         status:
           - 200
-
+# digest: 4b0a00483046022100b46d7e3257e4d327460c2954282d4cbdd60873ec4875d272c148e5191d738ca70221009c3c1288ce84f7adc88f382e7baec8536f80af34e13767cba31e97bc894e8bee:922c64590222798bb761d5b6d8e72950

@@ -22,13 +22,20 @@ http:
         Content-Type: application/json
         API-Key: {{token}}
 
+    matchers-condition: and
     matchers:
       - type: word
         part: body
         words:
-          - 'X-Rate-Limit-Scope:'
-          - 'X-Rate-Limit-Limit:'
-          - 'X-Rate-Limit-Remaining:'
-        condition: and
+          - '"limits"'
 
-# digest: 4a0a0047304502203cb0701cadd396aaf22545b3fc8cdba4f6ad1ebc91776ea487ba439eb6c6b74a022100ac57630b68e70ca749e67081b8c4b527fe730c85f0805a8237199a50488cd329:922c64590222798bb761d5b6d8e72950
+      - type: regex
+        part: body
+        regex:
+          - '"scope":\s*"ip-address"'
+        negative: true
+
+      - type: status
+        status:
+          - 200
+# digest: 4a0a0047304502204af2c2351b69bb8c1ce5c15f509db8120343e607148998af827d598d7b8a21b9022100f1d532c8477ce14d02237b159ccba0797c7811b57104c9c7d6aadbeaf43d50ac:922c64590222798bb761d5b6d8e72950
